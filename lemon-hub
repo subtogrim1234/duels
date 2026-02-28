@@ -1,0 +1,91 @@
+-- Your obfuscated script (paste the entire thing here)
+--[[ v1.0.0 https://wearedevs.net/obfuscator ]] 
+return(function(...) -- ... the whole long code you gave ... end)(...)
+
+-- Wait briefly for any globals/functions to initialize
+task.wait(1.2)
+
+-- Destroy any existing conflicting UIs (optional but recommended)
+for _, obj in game:GetService("CoreGui"):GetChildren() do
+    if obj:IsA("ScreenGui") and (obj.Name:find("Hub") or obj.Name:find("Lemon") or obj.Name:find("Duels")) then
+        obj:Destroy()
+    end
+end
+
+-- Load Linoria (clean dark UI lib, very popular for this style in 2026)
+local Library = loadstring(game:HttpGet('https://raw.githubusercontent.com/violin-suzutsuki/LinoriaLib/main/Library.lua'))()
+local Window = Library:CreateWindow({
+    Title = 'LEMON HUB DUELS',
+    Center = true,
+    AutoShow = true,
+    Resizable = true,
+    ShowCustomCursor = true
+})
+
+-- Optional watermark / discord tag like in screenshot
+Library:SetWatermark('discord.gg/lemonhub')  -- change if different
+
+local MainTab = Window:AddTab('Main')
+
+-- Left side - Combat / Aimbot section (matches screenshot layout)
+local Combat = MainTab:AddLeftGroupbox('Combat')
+
+Combat:AddToggle('BatAimbot', {Text = 'Bat Aimbot', Default = false})
+    :OnChanged(function(v) _G.BatAimbot = v or _G.BatAimbotEnabled == v end)
+
+Combat:AddSlider('AimbotRadius', {Text = 'Aimbot Radius', Default = 50, Min = 10, Max = 200, Rounding = 0})
+    :OnChanged(function(v) _G.AimbotRadius = v end)
+
+Combat:AddToggle('SpamBat', {Text = 'Spam Bat', Default = false})
+Combat:AddToggle('AutoAttack', {Text = 'Auto Attack', Default = false})
+Combat:AddToggle('AutoStealOld', {Text = 'Auto Steal Old', Default = false})
+
+Combat:AddSlider('StealRange', {Text = 'Steal Range', Default = 66.2, Min = 20, Max = 150, Rounding = 1})
+    :OnChanged(function(v) _G.StealRange = v end)
+
+Combat:AddToggle('AutoStealDuels', {Text = 'Auto Steal Duels', Default = false})
+Combat:AddToggle('OptimizerXRay', {Text = 'Optimizer + XRay', Default = false})
+
+-- Right side - Movement / Misc
+local Movement = MainTab:AddRightGroupbox('Movement')
+
+Movement:AddToggle('SpeedBoost', {Text = 'Speed Boost', Default = false})
+Movement:AddSlider('BoostSpeed', {Text = 'Boost Speed', Default = 60, Min = 20, Max = 250, Rounding = 0})
+    :OnChanged(function(v) _G.BoostSpeed = v end)
+
+Movement:AddToggle('InfJump', {Text = 'Inf Jump', Default = false})
+Movement:AddSlider('InfJumpPower', {Text = 'InfJump Power', Default = 80, Min = 50, Max = 200, Rounding = 0})
+    :OnChanged(function(v) _G.InfJumpPower = v end)
+
+Movement:AddToggle('SpinBot', {Text = 'Spin Bot', Default = false})
+Movement:AddSlider('SpinSpeed', {Text = 'Spin Speed', Default = 50, Min = 10, Max = 180, Rounding = 0})
+    :OnChanged(function(v) _G.SpinSpeed = v end)
+
+Movement:AddToggle('AntiRagdoll', {Text = 'Anti Ragdoll', Default = false})
+Movement:AddToggle('GalaxyBright', {Text = 'Galaxy Bright', Default = false})
+
+-- Extra toggles/sliders from screenshot
+Combat:AddToggle('Jump', {Text = 'Jump', Default = false})
+Movement:AddSlider('JumpPower', {Text = 'Jump Power', Default = 80, Min = 50, Max = 150})
+
+Combat:AddToggle('SpeedWhileStealing', {Text = 'Speed While Stealing', Default = false})
+Movement:AddSlider('StealSpeed', {Text = 'Steal Speed', Default = 29, Min = 10, Max = 100})
+
+Combat:AddToggle('AutoPlay', {Text = 'Auto Play', Default = false})
+Combat:AddToggle('AutoJumpOnSteal', {Text = 'Auto Jump on Steal', Default = false})
+Movement:AddSlider('JumpDelay', {Text = 'Jump Delay', Default = 0.5, Min = 0.1, Max = 1.5, Rounding = 2})
+
+Movement:AddToggle('AutoLeft', {Text = 'Auto Left', Default = false})
+Movement:AddToggle('AutoRight', {Text = 'Auto Right', Default = false})
+
+Movement:AddSlider('StealPause', {Text = 'Steal Pause', Default = 0.6, Min = 0.1, Max = 2, Rounding = 2})
+
+-- Save button at bottom (mock, or implement save if executor allows)
+MainTab:AddButton({
+    Text = 'SAVE CONFIG',
+    Func = function()
+        Library:Notify('Config saved (mock - addwritefile if your executor supports it)', 4)
+    end
+})
+
+print("Lemon-style UI loaded on top of your script!")
